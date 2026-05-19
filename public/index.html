@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demiurge — Начало</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Demiurge ⚔️</h1>
+        <div id="authPanel">
+            <div id="loginForm">
+                <h3>Вход для зарегистрированных</h3>
+                <input type="email" id="loginEmail" placeholder="Email">
+                <input type="password" id="loginPassword" placeholder="Пароль">
+                <button id="doLoginBtn">Войти</button>
+                <button id="showRegisterBtn">Регистрация</button>
+            </div>
+            <div id="registerForm" style="display: none;">
+                <h3>Регистрация</h3>
+                <input type="text" id="regUsername" placeholder="Имя пользователя">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="password" id="regPassword" placeholder="Пароль">
+                <button id="doRegisterBtn">Зарегистрироваться</button>
+                <button id="showLoginBtn">Назад</button>
+            </div>
+            <div id="guestForm">
+                <h3>Гостевой вход</h3>
+                <input type="text" id="guestUsername" placeholder="Ваше имя">
+                <button id="guestLoginBtn">Играть как гость</button>
+            </div>
+            <div id="errorMsg" class="error"></div>
+        </div>
+
+        <div id="gamePanel" style="display: none;">
+            <div class="room-controls">
+                <input type="text" id="roomCodeInput" placeholder="Код комнаты">
+                <button id="joinRoomBtn">Присоединиться</button>
+                <button id="createRoomBtn">Создать новую комнату</button>
+                <span>Текущая комната: <strong id="roomIdDisplay"></strong></span>
+                <button id="logoutBtn">Выйти</button>
+            </div>
+            <div class="main-layout">
+               <div class="map-area">
+    <canvas id="mapCanvas" width="800" height="500" style="border: 1px solid #5a4a2a; background: #2a2418;"></canvas>
+    <div>
+        <button id="clearMarkersBtn">🗑️ Очистить маркеры</button>
+        <button id="toggleFogBtn">🌫️ Режим тумана (Выкл)</button>
+        <button id="clearFogBtn">💨 Очистить туман</button>
+        <button id="toggleAIMasterBtn">🧠 ИИ-ведущий (Выкл)</button>
+        <input type="file" id="uploadMapBtn" accept="image/*">
+    </div>
+</div>
+                <div class="right-panel">
+                    <div class="chat">
+                        <div class="messages" id="messages"></div>
+                        <input type="text" id="chatInput" placeholder="Напиши сообщение..." autocomplete="off">
+                        <button id="sendBtn">Отправить</button>
+                    </div>
+                    <div class="sidebar">
+                        <h3>Участники</h3>
+                        <ul id="participantsList"></ul>
+                        <h3>Сгенерированные NPC</h3>
+                        <ul id="npcsList"></ul>
+                        <h3>Квесты</h3>
+                        <ul id="questsList"></ul>
+                        <button id="genNPCBtn">✨ Сгенерировать NPC</button>
+                        <button id="genQuestBtn">📜 Сгенерировать квест</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

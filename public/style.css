@@ -1,0 +1,116 @@
+body {
+    background: #1e1a10;
+    color: #e0d6b0;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #2a2418;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+h1 {
+    text-align: center;
+    margin-top: 0;
+    color: #b89a4a;
+}
+#authPanel, #gamePanel {
+    transition: all 0.3s;
+}
+input, button {
+    background: #3a3020;
+    border: 1px solid #5a4a2a;
+    color: #e0d6b0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+}
+button {
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background: #5a4a2a;
+}
+.error {
+    color: #ff8888;
+    margin-top: 10px;
+}
+.chat {
+    border: 1px solid #5a4a2a;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.messages {
+    height: 300px;
+    overflow-y: auto;
+    background: #1a1610;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+.message {
+    margin-bottom: 8px;
+    border-bottom: 1px solid #4a3e28;
+    padding-bottom: 4px;
+}
+.username {
+    color: #b89a4a;
+    font-weight: bold;
+}
+.sidebar {
+    background: #1a1610;
+    padding: 10px;
+    border-radius: 8px;
+}
+#participantsList, #npcsList, #questsList {
+    list-style: none;
+    padding: 0;
+}
+#participantsList li, #npcsList li, #questsList li {
+    padding: 4px;
+    border-bottom: 1px solid #4a3e28;
+}
+.room-controls {
+    background: #2a2418;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.room-controls input {
+    flex: 2;
+    min-width: 150px;
+}
+.room-controls button {
+    flex: 0;
+}
+.main-layout {
+    display: flex;
+    gap: 20px;
+}
+.map-area {
+    flex: 2;
+    text-align: center;
+}
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.system-message {
+    background: #2a1e0c;
+    color: #ffaa66;
+    font-style: italic;
+    text-align: center;
+    border-left: 3px solid #ffaa66;
+}
